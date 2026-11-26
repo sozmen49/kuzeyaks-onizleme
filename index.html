@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kuzey Aks | Yenişehir'de doğrulanmış arsa</title>
+<meta name="description" content="Arnavutköy Yenişehir bölgesinde arsa danışmanlığı. Her parselin tapu, imar ve plan bilgisi resmî kaynaklarıyla, tarihli ve açık bir dosyada.">
+<meta property="og:title" content="Kuzey Aks | Yenişehir'de doğrulanmış arsa">
+<meta property="og:description" content="Arsa almadan önce dosyasını görün: tapu, imar, plan ve şerh bilgisi resmî kaynaklarıyla.">
+<meta property="og:locale" content="tr_TR">
+<meta name="theme-color" content="#F6F8F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231C4F6E'/%3E%3Crect x='7' y='7' width='15' height='11' rx='2' fill='%23F4C542'/%3E%3Crect x='24' y='7' width='9' height='11' rx='2' fill='%23E3AE1E'/%3E%3Crect x='7' y='20' width='9' height='13' rx='2' fill='%23E3AE1E'/%3E%3Crect x='18' y='20' width='15' height='13' rx='2' fill='%23F4C542'/%3E%3Cpath d='M6 34 34 6' stroke='%231C4F6E' stroke-width='6.5' stroke-linecap='round'/%3E%3Cpath d='M8 32 31 9' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    corePlugins: { preflight: false },
+    theme: {
+      extend: {
+        colors: { kagit: '#F6F8F5', murekkep: '#1B2A33', pafta: '#1C4F6E', konut: '#F4C542' },
+        fontFamily: {
+          baslik: ['"Bricolage Grotesque"', 'Arial', 'sans-serif'],
+          govde: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Kuzey Aks",
+  "description": "Arnavutköy Yenişehir bölgesinde arsa danışmanlığı",
+  "areaServed": { "@type": "Place", "name": "Arnavutköy, İstanbul" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Arnavutköy", "addressRegion": "İstanbul", "addressCountry": "TR" }
+}
+</script>
+<style>
+  /* Tasarım: imar paftası. Kâğıt zemin, plan lejantı renkleri, tek cesur öğe: kahramandaki parsel haritası. */
+  :root {
+    --kagit: #F6F8F5;
+    --kagit-2: #ECF1ED;
+    --yuzey: #FFFFFF;
+    --murekkep: #1B2A33;
+    --murekkep-2: #4A5B63;
+    --pafta: #1C4F6E;
+    --pafta-koyu: #143A52;
+    --pafta-acik: #E3EDF3;
+    --konut: #F4C542;
+    --konut-koyu: #E3AE1E;
+    --konut-acik: #FCEFC4;
+    --ticaret: #E0644F;
+    --yesil: #8FC685;
+    --donati: #9DBBE3;
+    --cizgi: #D5DED9;
+    --ok: #2C7A4B;
+    --bekle: #9A6512;
+    --risk: #B8402B;
+    --golge-1: 0 1px 2px rgba(27, 42, 51, 0.05), 0 2px 8px -2px rgba(28, 79, 110, 0.10);
+    --golge-2: 0 2px 4px rgba(27, 42, 51, 0.05), 0 14px 32px -10px rgba(28, 79, 110, 0.24);
+    --golge-3: 0 4px 10px rgba(27, 42, 51, 0.06), 0 28px 60px -16px rgba(28, 79, 110, 0.38);
+    --yay: cubic-bezier(0.22, 1.2, 0.36, 1);
+    --f-baslik: "Bricolage Grotesque", Arial, sans-serif;
+    --f-govde: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --kenar: 20px;
+  }
+  @media (min-width: 768px) { :root { --kenar: 32px; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  img, svg { max-width: 100%; }
+  ul, ol { margin: 0; }
+  button, input, select, textarea { font: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--kagit); color: var(--murekkep); font-family: var(--f-govde); font-size: 16.5px; line-height: 1.7; }
+  h1, h2, h3 { font-family: var(--f-baslik); color: var(--murekkep); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.04; font-weight: 720; letter-spacing: -0.03em; font-variation-settings: "opsz" 40; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; font-variation-settings: "opsz" 36; }
+  h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 680; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  a { color: var(--pafta); text-underline-offset: 3px; }
+  a:hover { color: var(--pafta-koyu); text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--pafta); outline-offset: 3px; border-radius: 6px;
+  }
+  ::selection { background: var(--konut-acik); }
+
+  .kap { max-width: 1200px; margin: 0 auto; padding-left: max(var(--kenar), env(safe-area-inset-left, 0px)); padding-right: max(var(--kenar), env(safe-area-inset-right, 0px)); }
+  .bolum { padding-block: 72px; }
+  @media (min-width: 900px) { .bolum { padding-block: 104px; } }
+  .bolum-giris { display: grid; gap: 16px; max-width: 46rem; margin-bottom: 40px; }
+  .bolum-giris p { color: var(--murekkep-2); font-size: 1.08rem; }
+  .metin { max-width: 68ch; }
+  .soluk { color: var(--murekkep-2); }
+  .sayi { font-variant-numeric: tabular-nums; }
+
+  .atla { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--konut); color: var(--murekkep); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+  .atla:focus { top: 12px; }
+
+  /* Düğmeler */
+  .dugme { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; border: 0; transition: transform 0.35s var(--yay), opacity 0.2s ease; }
+  .dugme:hover { transform: translateY(-2px); text-decoration: none; }
+  .dugme:active { transform: translateY(0) scale(0.97); }
+  .dugme-ana { background: var(--konut); color: var(--murekkep); box-shadow: 0 1px 0 rgba(27, 42, 51, 0.08), 0 10px 24px -10px rgba(227, 174, 30, 0.75); }
+  .dugme-ana:hover { background: var(--konut-koyu); color: var(--murekkep); }
+  .dugme-ikinci { background: var(--yuzey); color: var(--pafta); box-shadow: inset 0 0 0 1.5px var(--pafta); }
+  .dugme-ikinci:hover { background: var(--pafta-acik); color: var(--pafta-koyu); }
+  .dugme-koyu { background: var(--pafta); color: #fff; box-shadow: var(--golge-1); }
+  .dugme-koyu:hover { background: var(--pafta-koyu); color: #fff; }
+  .dugme svg { width: 20px; height: 20px; flex: none; }
+
+  /* Üst bar */
+  .ust { position: sticky; top: 0; z-index: 30; background: rgba(246, 248, 245, 0.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--cizgi); padding-top: env(safe-area-inset-top, 0px); }
+  .ust .kap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  @media (min-width: 1024px) { .ust .kap { min-height: 80px; } }
+  /* Logo: imar paftasından bir kesit. Sarı parseller, onları kesen aks, kuzeyde nokta. */
+  .marka { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--murekkep); }
+  .marka:hover { color: var(--murekkep); text-decoration: none; }
+  .marka-ad { display: block; font-family: var(--f-baslik); font-weight: 800; font-size: 1.5rem; line-height: 1.05; letter-spacing: -0.035em; font-variation-settings: "opsz" 48; }
+  .marka-alt { display: block; font-size: 0.76rem; line-height: 1.2; color: var(--murekkep-2); letter-spacing: 0.01em; margin-top: 3px; font-weight: 500; }
+  .marka svg { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 1px 1px rgba(27, 42, 51, 0.10)) drop-shadow(0 6px 12px rgba(28, 79, 110, 0.26)); transition: transform 0.55s var(--yay); }
+  .marka:hover svg { transform: rotate(-6deg) scale(1.05); }
+  @media (min-width: 768px) { .marka-ad { font-size: 1.75rem; } .marka svg { width: 46px; height: 46px; } }
+  .menu { display: none; gap: 4px; }
+  .menu a { color: var(--murekkep); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 12px; border-radius: 10px; }
+  .menu a:hover { background: var(--kagit-2); color: var(--murekkep); }
+  .menu a:active { background: var(--cizgi); }
+  @media (min-width: 1024px) { .menu { display: flex; } }
+  .ust .dugme { min-height: 44px; padding: 0 16px; font-size: 0.95rem; }
+  .ust-wa-metin { display: none; }
+  @media (min-width: 640px) { .ust-wa-metin { display: inline; } }
+
+  /* Kahraman */
+  .kahraman { position: relative; overflow: hidden; padding-block: 48px 72px;
+    background:
+      radial-gradient(40rem 26rem at 82% 38%, rgba(244, 197, 66, 0.20), transparent 70%),
+      radial-gradient(30rem 22rem at 8% 0%, rgba(143, 198, 133, 0.18), transparent 70%),
+      radial-gradient(36rem 24rem at 60% 110%, rgba(157, 187, 227, 0.22), transparent 70%),
+      var(--kagit);
+  }
+  .kahraman::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(28, 79, 110, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 79, 110, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px; mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%); }
+  .kahraman::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.18 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .kahraman .kap { position: relative; z-index: 1; display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 1024px) { .kahraman { padding-block: 72px 96px; } .kahraman .kap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; } }
+  .kahraman-metin { display: grid; gap: 24px; }
+  .kahraman-metin .giris { font-size: 1.15rem; color: var(--murekkep-2); max-width: 36rem; }
+  .eylemler { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kaynak-satiri { font-size: 0.9rem; color: var(--murekkep-2); max-width: 34rem; }
+
+  .harita { position: relative; }
+  .harita-cerceve { position: relative; background: var(--yuzey); border-radius: 22px; padding: 14px; box-shadow: var(--golge-2); }
+  .harita svg { display: block; width: 100%; height: auto; border-radius: 12px; background: #EEF2EF; }
+  .lejant { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 12px 4px 2px; font-size: 0.82rem; color: var(--murekkep-2); }
+  .lejant span { display: inline-flex; align-items: center; gap: 7px; }
+  .lejant i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+  .harita-not { font-size: 0.8rem; color: var(--murekkep-2); padding: 2px 4px 0; }
+  .parsel { transform-box: fill-box; transform-origin: center; }
+  .anim .parsel { animation: parsel-gir 0.7s var(--yay) both; animation-delay: var(--gec, 0ms); }
+  @keyframes parsel-gir { from { opacity: 0; transform: scale(0.55); } to { opacity: 1; transform: scale(1); } }
+  .nabiz { transform-box: fill-box; transform-origin: center; animation: nabiz 2.4s ease-out 1.4s 3 both; }
+  @keyframes nabiz { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+
+  @media (max-width: 639px) { .harita-cerceve { padding-bottom: 40px; } }
+  .dosya-kart { position: relative; margin: -28px 12px 0 auto; width: min(100%, 320px); background: var(--yuzey); border-radius: 18px; padding: 18px 18px 14px; box-shadow: var(--golge-3); display: grid; gap: 10px; }
+  @media (min-width: 640px) { .dosya-kart { position: absolute; right: -8px; bottom: -28px; margin: 0; } }
+  @media (min-width: 1024px) { .dosya-kart { right: auto; left: -56px; bottom: 92px; } }
+  .anim .dosya-kart { animation: kart-gir 0.8s var(--yay) 0.95s both; }
+  @keyframes kart-gir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .dk-bas { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .dk-kod { font-family: var(--f-baslik); font-weight: 720; font-size: 1.12rem; letter-spacing: -0.02em; }
+  .ornek-etiket { font-size: 0.74rem; font-weight: 700; color: var(--pafta); background: var(--pafta-acik); border-radius: 999px; padding: 2px 9px; }
+  .dk-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 0.9rem; }
+  .dk-liste li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; line-height: 1.4; }
+  .dk-liste li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; margin-top: 1px; background-repeat: no-repeat; background-position: center; background-size: 12px; }
+  .dk-liste .ok::before { background-color: rgba(44, 122, 75, 0.14); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5.1' fill='none' stroke='%232C7A4B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .dk-liste .bekle::before { background-color: rgba(227, 174, 30, 0.22); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='3.6' fill='none' stroke='%239A6512' stroke-width='1.5'/%3E%3Cpath d='M6 4.2V6l1.2.9' fill='none' stroke='%239A6512' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .dk-alt { font-size: 0.78rem; color: var(--murekkep-2); border-top: 1px dashed var(--cizgi); padding-top: 8px; }
+
+  /* Doğrula şeridi */
+  .dogrula { background: var(--pafta); color: #EAF2F6; }
+  .dogrula .kap { display: grid; gap: 24px; padding-block: 36px; }
+  @media (min-width: 1024px) { .dogrula .kap { grid-template-columns: 15rem 1fr; align-items: center; gap: 40px; } }
+  .dogrula h2 { color: #fff; font-size: 1.55rem; }
+  .dogrula-alt { font-size: 0.92rem; color: #C9DCE7; margin-top: 6px; }
+  .dogrula-alt a { color: #FCEFC4; }
+  .dogrula-alt a:hover { color: #fff; }
+  .dogrula dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px 28px; }
+  .dogrula dt { font-size: 0.82rem; color: #A9C4D4; }
+  .dogrula dd { margin: 2px 0 0; font-weight: 650; color: #fff; }
+  .eklenecek { display: inline-block; border-bottom: 1.5px dashed #F4C542; color: #FCEFC4; font-weight: 600; }
+
+  /* Zaman çizelgesi */
+  .cizelge { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 0; }
+  .cizelge::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--pafta), rgba(28, 79, 110, 0.15)); }
+  @media (min-width: 768px) { .cizelge::before { left: 167px; } }
+  .olay { position: relative; display: grid; gap: 6px; padding: 0 0 32px 36px; }
+  .olay::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--yuzey); box-shadow: inset 0 0 0 4px var(--pafta); }
+  @media (min-width: 768px) { .olay { grid-template-columns: 136px 1fr; column-gap: 64px; padding-left: 0; } .olay::before { left: 160px; } }
+  .olay time { font-weight: 700; font-size: 0.95rem; color: var(--pafta); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .olay-icerik { display: grid; gap: 6px; max-width: 44rem; }
+  .olay-icerik p { color: var(--murekkep-2); }
+  .kaynak { font-size: 0.85rem; color: var(--murekkep-2); }
+  .olay.vurgu::before { box-shadow: inset 0 0 0 4px var(--konut-koyu); background: var(--konut-acik); }
+  .guncelleme { font-size: 0.9rem; color: var(--murekkep-2); margin-top: 8px; }
+
+  /* Senaryo */
+  .senaryo { background: var(--kagit-2); }
+  .iki-sutun { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .iki-sutun { grid-template-columns: 1fr 1fr; gap: 28px; } }
+  .sutun { border-radius: 20px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+  .sutun-sabit { background: var(--yuzey); box-shadow: var(--golge-2); }
+  .sutun-bagli { background: transparent; box-shadow: inset 0 0 0 1.5px var(--cizgi); }
+  .sutun ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .sutun li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: start; }
+  .sutun li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; margin-top: 8px; }
+  .sutun-sabit li::before { background: var(--yesil); }
+  .sutun-bagli li::before { background: var(--cizgi); box-shadow: inset 0 0 0 1.5px var(--murekkep-2); }
+  .sutun .not { font-size: 0.95rem; color: var(--murekkep-2); border-top: 1px solid var(--cizgi); padding-top: 14px; }
+
+  /* Parsel dosyası */
+  .dosya { background: var(--yuzey); border-radius: 22px; box-shadow: var(--golge-2); overflow: hidden; }
+  .dosya-bas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 28px 28px 22px; background:
+      linear-gradient(rgba(28, 79, 110, 0.05) 1px, transparent 1px) 0 0 / 100% 28px, var(--konut-acik); border-bottom: 1px solid #EAD9A2; }
+  .dosya-bas .ust-satir { font-size: 0.9rem; color: var(--murekkep-2); }
+  .dosya-bas h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+  .damga { font-family: var(--f-baslik); font-weight: 700; color: var(--risk); border: 2px solid var(--risk); border-radius: 10px; padding: 4px 12px; transform: rotate(-3deg); font-size: 0.95rem; background: rgba(255, 255, 255, 0.55); }
+  .satirlar { margin: 0; display: grid; }
+  .satir { display: grid; gap: 4px 20px; padding: 18px 28px; border-bottom: 1px solid var(--cizgi); }
+  .satir:last-child { border-bottom: 0; }
+  @media (min-width: 900px) { .satir { grid-template-columns: 13rem 1fr auto; align-items: start; } }
+  .satir dt { font-weight: 700; }
+  .satir dd { margin: 0; display: grid; gap: 4px; }
+  .satir dd small { color: var(--murekkep-2); font-size: 0.88rem; line-height: 1.5; }
+  .durum { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+  .durum.ok { color: var(--ok); background: rgba(44, 122, 75, 0.12); }
+  .durum.bekle { color: var(--bekle); background: rgba(227, 174, 30, 0.2); }
+  .durum.risk { color: var(--risk); background: rgba(184, 64, 43, 0.12); }
+  .durum.bilgi { color: var(--pafta); background: var(--pafta-acik); }
+  .dosya-alt { padding: 18px 28px 24px; font-size: 0.88rem; color: var(--murekkep-2); background: var(--kagit); }
+
+  /* Fiyat tablosu */
+  .tablo-kutu { overflow-x: auto; background: var(--yuzey); border-radius: 18px; box-shadow: var(--golge-1); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--cizgi); }
+  th { font-size: 0.85rem; color: var(--murekkep-2); font-weight: 600; background: var(--kagit); }
+  td.sag, th.sag { text-align: right; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #FAFBF7; }
+  .cubuk { display: inline-block; height: 8px; border-radius: 4px; background: var(--konut); vertical-align: middle; margin-right: 10px; }
+  tr.ortalama td { font-weight: 700; background: var(--kagit); }
+  .tablo-not { font-size: 0.9rem; color: var(--murekkep-2); margin-top: 14px; max-width: 70ch; }
+
+  /* Süreç */
+  .adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: adim; }
+  @media (min-width: 900px) { .adimlar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+  .adim { counter-increment: adim; display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 3px solid var(--pafta); }
+  .adim::before { content: counter(adim); font-family: var(--f-baslik); font-weight: 760; font-size: 2.4rem; line-height: 1; color: var(--pafta); letter-spacing: -0.04em; }
+  .adim p { color: var(--murekkep-2); font-size: 0.98rem; }
+
+  /* Ekip */
+  .ekip { background: var(--kagit-2); }
+  .ekip-izgara { display: grid; gap: 24px; }
+  @media (min-width: 768px) { .ekip-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .kisi { display: grid; gap: 14px; align-content: start; }
+  .foto { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 5 / 6; max-width: 100%; box-shadow: var(--golge-1); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(0.2); }
+  .foto::before { content: ""; position: absolute; inset: 0; background: var(--renk, var(--pafta)); mix-blend-mode: multiply; opacity: 0.32; z-index: 1; }
+  .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 55%); z-index: 2; }
+  .foto span { position: absolute; left: 16px; bottom: 14px; z-index: 3; color: #fff; font-family: var(--f-baslik); font-weight: 700; font-size: 1.15rem; }
+  .kisi p { color: var(--murekkep-2); font-size: 0.98rem; }
+  .ekip-not { margin-top: 24px; font-size: 0.9rem; color: var(--murekkep-2); }
+
+  /* Rehber */
+  .rehber-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--cizgi); }
+  .rehber-liste li { border-bottom: 1px solid var(--cizgi); }
+  .rehber-liste a { display: grid; gap: 4px 24px; padding: 20px 4px; text-decoration: none; color: var(--murekkep); }
+  @media (min-width: 900px) { .rehber-liste a { grid-template-columns: 1fr 1.2fr auto; align-items: baseline; } }
+  .rehber-liste a:hover { background: var(--yuzey); }
+  .rehber-liste a:active { background: var(--kagit-2); }
+  .rehber-liste strong { font-family: var(--f-baslik); font-weight: 680; font-size: 1.15rem; letter-spacing: -0.015em; }
+  .rehber-liste .ozet { color: var(--murekkep-2); font-size: 0.97rem; }
+  .yakinda { font-size: 0.8rem; font-weight: 700; color: var(--bekle); background: rgba(227, 174, 30, 0.18); border-radius: 999px; padding: 2px 10px; justify-self: start; }
+
+  /* SSS */
+  .sss-liste { display: grid; gap: 12px; max-width: 52rem; }
+  details { background: var(--yuzey); border-radius: 16px; box-shadow: var(--golge-1); }
+  summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 22px; font-weight: 700; font-size: 1.05rem; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 12px; height: 12px; margin-top: -8px; border-right: 2.5px solid var(--pafta); border-bottom: 2.5px solid var(--pafta); transform: rotate(45deg); transition: transform 0.35s var(--yay); }
+  details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  summary:hover { color: var(--pafta); }
+  .cevap { padding: 0 22px 22px; color: var(--murekkep-2); display: grid; gap: 10px; max-width: 70ch; }
+
+  /* İletişim */
+  .iletisim .kap { display: grid; gap: 40px; }
+  @media (min-width: 1024px) { .iletisim .kap { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; } }
+  .iletisim-bilgi { display: grid; gap: 20px; align-content: start; }
+  .iletisim-bilgi dl { margin: 0; display: grid; gap: 14px; }
+  .iletisim-bilgi dt { font-size: 0.85rem; color: var(--murekkep-2); }
+  .iletisim-bilgi dd { margin: 0; font-weight: 650; }
+  .form { background: var(--yuzey); border-radius: 22px; padding: 28px; box-shadow: var(--golge-2); display: grid; gap: 18px; }
+  .alan { display: grid; gap: 6px; }
+  .alan label { font-weight: 650; font-size: 0.95rem; }
+  .alan input, .alan select, .alan textarea { font: inherit; color: var(--murekkep); background: var(--kagit); border: 1.5px solid var(--cizgi); border-radius: 12px; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; }
+  .alan textarea { min-height: 96px; resize: vertical; }
+  .alan input:hover, .alan select:hover, .alan textarea:hover { border-color: #B9C7C0; }
+  .alan input[aria-invalid="true"] { border-color: var(--risk); }
+  .hata { font-size: 0.85rem; color: var(--risk); min-height: 0; }
+  .iki-alan { display: grid; gap: 18px; }
+  @media (min-width: 640px) { .iki-alan { grid-template-columns: 1fr 1fr; } }
+  .onay { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 0.92rem; color: var(--murekkep-2); }
+  .onay input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--pafta); }
+  .form-sonuc { border-radius: 12px; padding: 14px 16px; background: rgba(44, 122, 75, 0.1); color: var(--ok); font-weight: 600; }
+
+  /* Alt bilgi */
+  .alt { background: var(--murekkep); color: #C9D4D9; padding-block: 56px 40px; }
+  .alt .kap { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .alt .kap { grid-template-columns: 1.2fr 1fr 1fr; } }
+  .alt h2 { color: #fff; font-size: 1.1rem; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .alt a { color: #FCEFC4; }
+  .alt a:hover { color: #fff; }
+  .alt dl { margin: 0; display: grid; gap: 8px; font-size: 0.92rem; }
+  .alt dt { color: #8FA3AD; font-size: 0.8rem; }
+  .alt dd { margin: 0; }
+  .alt .marka { color: #fff; }
+  .alt .marka-alt { color: #8FA3AD; }
+  .yasal { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; font-size: 0.85rem; color: #8FA3AD; display: grid; gap: 8px; }
+
+  /* Sabit WhatsApp düğmesi (telefon) */
+  .wa-sabit { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #1F8F55; color: #fff; box-shadow: 0 10px 28px -8px rgba(31, 143, 85, 0.7); transition: transform 0.35s var(--yay); }
+  .wa-sabit:hover { transform: translateY(-3px); color: #fff; }
+  .wa-sabit:active { transform: scale(0.94); }
+  .wa-sabit svg { width: 28px; height: 28px; }
+  @media (min-width: 1024px) { .wa-sabit { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .anim .parsel, .anim .dosya-kart, .nabiz { animation: none !important; }
+    .dugme, .wa-sabit, summary::after, .marka svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href="#" aria-label="Kuzey Aks ana sayfa">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1C4F6E"/><rect x="7" y="7" width="15" height="11" rx="2" fill="#F4C542"/><rect x="24" y="7" width="9" height="11" rx="2" fill="#E3AE1E"/><rect x="7" y="20" width="9" height="13" rx="2" fill="#E3AE1E"/><rect x="18" y="20" width="15" height="13" rx="2" fill="#F4C542"/><path d="M6 34 34 6" stroke="#1C4F6E" stroke-width="6.5" stroke-linecap="round"/><path d="M8 32 31 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="9" r="3.6" fill="#fff" stroke="#1C4F6E" stroke-width="2"/></svg>
+      <span><span class="marka-ad">Kuzey Aks</span><span class="marka-alt">Yenişehir arsa danışmanlığı</span></span>
+    </a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#bolge">Bölge</a>
+      <a href="#dosya">Parsel dosyası</a>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#surec">Süreç</a>
+      <a href="#sss">Sorular</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="dugme dugme-koyu" href="https://wa.me/905000000000?text=Merhaba%2C%20Yeni%C5%9Fehir%27de%20arsa%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" data-wa>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span class="ust-wa-metin">WhatsApp'tan yaz</span>
+    </a>
+  </div>
+</header>
+
+<main id="icerik">
+  <section class="kahraman" aria-labelledby="kahraman-baslik">
+    <div class="kap">
+      <div class="kahraman-metin">
+        <h1 id="kahraman-baslik">Yenişehir'de arsa almadan önce dosyasını görün.</h1>
+        <p class="giris">Arnavutköy'deki her parsel için tapu, imar ve plan bilgisini resmî kaynaklarıyla tek dosyada veriyoruz. Bildiğimizi de, henüz bilinmeyeni de yazıyoruz.</p>
+        <div class="eylemler">
+          <a class="dugme dugme-ana" href="#iletisim">Parsel dosyası iste</a>
+          <a class="dugme dugme-ikinci" href="#dosya">Örnek dosyayı incele</a>
+        </div>
+        <p class="kaynak-satiri">Bilgileri Tapu ve Kadastro, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı İstanbul İl Müdürlüğü ve Arnavutköy Belediyesi kayıtlarından alıyor, her satıra tarihini yazıyoruz.</p>
+      </div>
+
+      <div class="harita">
+        <div class="harita-cerceve">
+          <svg id="pafta" viewBox="0 0 600 520" role="img" aria-labelledby="pafta-baslik">
+            <title id="pafta-baslik">Şematik imar paftası: konut, ticaret, yeşil alan ve donatı alanlarına ayrılmış parseller; Ada 412 içindeki 17 numaralı parsel işaretli.</title>
+          </svg>
+          <div class="lejant" aria-hidden="true">
+            <span><i style="background:#F4C542"></i>Konut</span>
+            <span><i style="background:#E0644F"></i>Ticaret</span>
+            <span><i style="background:#8FC685"></i>Yeşil alan</span>
+            <span><i style="background:#9DBBE3"></i>Donatı</span>
+          </div>
+          <p class="harita-not">Şematik çizim, ölçeksiz. Renkler imar planı lejantındaki gibi.</p>
+        </div>
+        <aside class="dosya-kart" aria-label="Örnek parsel dosyası özeti">
+          <div class="dk-bas"><span class="dk-kod">Ada 412 / Parsel 17</span><span class="ornek-etiket">Örnek</span></div>
+          <ul class="dk-liste">
+            <li class="ok">Tapu kaydı ve hisse oranı</li>
+            <li class="ok">İmar durumu belgesi</li>
+            <li class="bekle">Askı tutanağı: kesinleşme bekleniyor</li>
+            <li class="ok">Şerh, ipotek ve haciz kontrolü</li>
+            <li class="ok">Metroya ölçülmüş mesafe</li>
+          </ul>
+          <p class="dk-alt">Dosyada her satırın kaynağı ve tarihi yazar.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="dogrula" aria-labelledby="dogrula-baslik">
+    <div class="kap">
+      <div>
+        <h2 id="dogrula-baslik">Bizi doğrulayın</h2>
+        <p class="dogrula-alt">Yetki belgemizi Ticaret Bakanlığı'nın <a href="https://ttbs.gtb.gov.tr/" target="_blank" rel="noopener">Taşınmaz Ticareti Bilgi Sistemi</a>'nden kontrol edebilirsiniz.</p>
+      </div>
+      <dl>
+        <div><dt>Ticaret unvanı</dt><dd><span class="eklenecek">Şirket kurulunca eklenecek</span></dd></div>
+        <div><dt>Taşınmaz Ticareti Yetki Belgesi</dt><dd><span class="eklenecek">Belge numarası eklenecek</span></dd></div>
+        <div><dt>İlan doğrulama</dt><dd>Her ilan EİDS ile doğrulanır</dd></div>
+        <div><dt>Ofis</dt><dd>Arnavutköy, İstanbul <span class="eklenecek">açık adres eklenecek</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bolum" id="bolge" aria-labelledby="bolge-baslik">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="bolge-baslik">Yenişehir'de bugün ne biliniyor</h2>
+        <p>Duyulanları değil, resmî kayda ve büyük haber kuruluşlarına geçenleri yazıyoruz. En yenisi en üstte.</p>
+      </div>
+      <ol class="cizelge">
+        <li class="olay vurgu">
+          <time datetime="2026-11-11">11 Kasım 2026</time>
+          <div class="olay-icerik">
+            <h3>Yenişehir imar uygulaması askıya çıktı</h3>
+            <p>Rezerv yapı alanında yaklaşık 10.800 hektarlık 18. madde uygulaması 15 gün askıda kaldı. Eski parsellerin hangi yeni ada ve parsele gittiği bu tutanakta. İtirazlar değerlendirildikten sonra uygulama kesinleşecek.</p>
+            <p class="kaynak">Kaynak: <a href="https://istanbul.csb.gov.tr/istanbul-ili-yenisehir-rezerv-yapi-alani-sinirlari-icerisinde-3194-sayili-imar-kanunu-nun-18-maddesi-hukumlerince-hazirlanan-imar-uygulamasina-iliskin-aski-tutanagi-duyuru-478880" target="_blank" rel="noopener">ÇŞİDB İstanbul İl Müdürlüğü duyurusu</a></p>
+          </div>
+        </li>
+        <li class="olay">
+          <time datetime="2026-10-13">13 Ekim 2026</time>
+          <div class="olay-icerik">
+            <h3>Kanal İstanbul için ihale takvimi yok</h3>
+            <p>Ulaştırma ve Altyapı Bakanlığı, ihale ve yapımı "en kısa zamanda" başlatmayı hedeflediğini yazdı; tarih vermedi. Kanal kazısı başlamadı, proje iptal de edilmedi.</p>
+            <p class="kaynak">Kaynak: <a href="https://www.birgun.net/haber/kanal-istanbul-dan-vazgecmiyorlar-740606" target="_blank" rel="noopener">Bakanlığın yanıtı, BirGün aktarımı</a></p>
+          </div>
+        </li>
+        <li class="olay">
+          <time datetime="2026-07-01">1 Temmuz 2026</time>
+          <div class="olay-icerik">
+            <h3>Sazlıdere Köprüsü yüzde 80'in üzerinde</h3>
+            <p>Kuzey Marmara Otoyolu Başakşehir–Nakkaş kesimindeki köprünün pilonları 196 metreye ulaştı. Açılış tarihi açıklanmadı.</p>
+            <p class="kaynak">Kaynak: <a href="https://www.ntv.com.tr/ntvpara/istanbul-trafigini-rahatlatacak-projede-sona-dogru-yuzde-80i-tamam-8-seritli-olacak-1730989" target="_blank" rel="noopener">NTV</a></p>
+          </div>
+        </li>
+        <li class="olay">
+          <time datetime="2026-06-20">20 Haziran 2026</time>
+          <div class="olay-icerik">
+            <h3>M11 metrosu uçtan uca açıldı</h3>
+            <p>Halkalı–Arnavutköy–İstanbul Havalimanı hattı tam olarak hizmette.</p>
+            <p class="kaynak">Kaynak: <a href="https://yatirimlar.com/haber/istanbul-halkali-arnavutkoy-metro-hatti-19-haziran-da-hizmete-acilacak_252048" target="_blank" rel="noopener">yatirimlar.com</a></p>
+          </div>
+        </li>
+        <li class="olay">
+          <time datetime="2026-04-07">7 Nisan 2026</time>
+          <div class="olay-icerik">
+            <h3>TOKİ Sazlıbosna'da 36.628 konut</h3>
+            <p>Sosyal konutlarda ilk teslimlerin 2027'den itibaren etaplar hâlinde yapılması bekleniyor.</p>
+            <p class="kaynak">Kaynak: <a href="https://csb.gov.tr/haberler/sazlibosna-daki-ilk-evim-sosyal-konutlari-hizla-tamamlaniyor-304652" target="_blank" rel="noopener">Çevre, Şehircilik ve İklim Değişikliği Bakanlığı</a></p>
+          </div>
+        </li>
+        <li class="olay">
+          <time datetime="2025-02-06">6 Şubat 2025</time>
+          <div class="olay-icerik">
+            <h3>Sazlıbosna ve Hacımaşlı planları onaylandı</h3>
+            <p>Rezerv yapı alanının bu kısmı için çevre düzeni, nazım ve uygulama imar planları onaylanıp askıya çıktı.</p>
+            <p class="kaynak">Kaynak: <a href="https://istanbul.csb.gov.tr/istanbul-ili-arnavutkoy-ilcesi-sazlibosna-ve-hacimasli-mahalleleri-yenisehir-rezerv-yapi-alaninin-bir-kismina-iliskin-1-100.000-olcekli-cevre-duzeni-plani-1-5000-olcekli-nazim-ve-1-1000-olcekli-uygulama-imar-plani-duyuru-456278" target="_blank" rel="noopener">ÇŞİDB İstanbul İl Müdürlüğü duyurusu</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="guncelleme">Son güncelleme: 26 Kasım 2026</p>
+    </div>
+  </section>
+
+  <section class="bolum senaryo" id="senaryo" aria-labelledby="senaryo-baslik">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="senaryo-baslik">Kanal gecikirse ne değişir?</h2>
+        <p>Bölgede satılan arsaların çoğu Kanal İstanbul'la anlatılıyor. Oysa Yenişehir'deki somut gelişmelerin bir kısmı kanaldan bağımsız ilerliyor. İkisini ayırıyoruz.</p>
+      </div>
+      <div class="iki-sutun">
+        <div class="sutun sutun-sabit">
+          <h3>Kanaldan bağımsız ilerleyenler</h3>
+          <ul>
+            <li><span>TOKİ Sazlıbosna'da 36.628 sosyal konut</span></li>
+            <li><span>Emlak Konut'un Dursunköy'deki Yenişehir Evleri: 12.897 bağımsız bölüm</span></li>
+            <li><span>M11 metrosu: Halkalı, Arnavutköy ve İstanbul Havalimanı</span></li>
+            <li><span>İstanbul Havalimanı: 2025'te 84 milyon yolcu</span></li>
+            <li><span>Yenişehir imar uygulaması ve yeni parsellerin dağıtımı</span></li>
+          </ul>
+        </div>
+        <div class="sutun sutun-bagli">
+          <h3>Kanala bağlı kalanlar</h3>
+          <ul>
+            <li><span>Kanal gövdesi, üzerindeki köprüler ve bağlantı yolları</span></li>
+            <li><span>Kıyı ve liman beklentileri</span></li>
+            <li><span>"Kanal manzaralı" gibi satış vaatleri</span></li>
+          </ul>
+          <p class="not">Bunlar için resmî bir takvim yok. Bir parselin değerini yalnız bunlara dayandıran teklifte dikkatli olun.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="dosya" aria-labelledby="dosya-baslik">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="dosya-baslik">Her parsel için bir dosya</h2>
+        <p>Aşağıdaki örnek gerçek bir ilan değildir. Size vereceğimiz dosyanın neye benzediğini gösterir: her satırda bilgi, durumu ve kaynağı.</p>
+      </div>
+      <article class="dosya" aria-label="Örnek parsel dosyası">
+        <header class="dosya-bas">
+          <div>
+            <p class="ust-satir">Örnek parsel dosyası</p>
+            <h3>Ada 412 / Parsel 17</h3>
+            <p class="soluk">Arnavutköy, Yenişehir Rezerv Yapı Alanı içinde</p>
+          </div>
+          <span class="damga">Gerçek ilan değildir</span>
+        </header>
+        <dl class="satirlar">
+          <div class="satir">
+            <dt>Tapu türü</dt>
+            <dd>Hisseli tapu, pay 300 / 2.400<small>Payınıza düşen yaklaşık 300 m². Müstakil parsele dönüşmesi ve pay devri ayrıca izne ve kontrole tabidir.</small></dd>
+            <span class="durum risk">Risk notu</span>
+          </div>
+          <div class="satir">
+            <dt>Tapu cinsi</dt>
+            <dd>Tarla<small>e-Devlet tapu kaydı ve TKGM parsel sorgusuyla karşılaştırıldı.</small></dd>
+            <span class="durum ok">Kontrol edildi</span>
+          </div>
+          <div class="satir">
+            <dt>İmar durumu</dt>
+            <dd>Konut alanı, emsal 1,00, en fazla zemin + 5 kat<small>Belediyeden alınan imar durumu belgesi ekte (tarih ve sayısıyla).</small></dd>
+            <span class="durum ok">Belge ekte</span>
+          </div>
+          <div class="satir">
+            <dt>İmar uygulaması</dt>
+            <dd>Yeni ada ve parsel askı tutanağında<small>Kesinti oranı tutanağa göre yazılır; yasal üst sınır %45. Uygulama kesinleşmeden tescil yapılmaz.</small></dd>
+            <span class="durum bekle">Kesinleşme bekleniyor</span>
+          </div>
+          <div class="satir">
+            <dt>Şerh, ipotek, haciz</dt>
+            <dd>Kayıt yok<small>Tapu kaydındaki beyan ve şerhler satış gününden önce yeniden kontrol edilir.</small></dd>
+            <span class="durum ok">Kontrol edildi</span>
+          </div>
+          <div class="satir">
+            <dt>Ön alım hakkı</dt>
+            <dd>Rezerv alanda Kentsel Dönüşüm Başkanlığı ön alım hakkını kullanabilir<small>Satış süreci ve süreler dosyada adım adım anlatılır.</small></dd>
+            <span class="durum bilgi">Bilgi</span>
+          </div>
+          <div class="satir">
+            <dt>Ulaşım</dt>
+            <dd>M11 Arnavutköy Hastane istasyonuna 6,2 km<small>Harita üzerinde ölçüldü; ölçüm tarihi dosyada yazar.</small></dd>
+            <span class="durum ok">Ölçüldü</span>
+          </div>
+          <div class="satir">
+            <dt>Fiyat</dt>
+            <dd>Gerçek ilanlarda fiyat ve EİDS doğrulama linki burada<small>Fiyat, ilan doğrulama sistemindeki kayıtla aynı olur.</small></dd>
+            <span class="durum bilgi">Bilgi</span>
+          </div>
+        </dl>
+        <p class="dosya-alt">Kaynak örnekleri: TKGM parsel sorgusu, ÇŞİDB İstanbul İl Müdürlüğü askı tutanağı, Arnavutköy Belediyesi imar durumu belgesi, e-Devlet tapu kaydı.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bolum" id="fiyatlar" aria-labelledby="fiyat-baslik" style="padding-top: 0">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="fiyat-baslik">Mahallelere göre ilan fiyatları</h2>
+        <p>Yenişehir uygulama alanındaki mahallelerde metrekare başına istenen fiyatlar. Tapuda gerçekleşen satış bedeli farklı olabilir.</p>
+      </div>
+      <div class="tablo-kutu">
+        <table>
+          <caption class="sr-only">Ekim 2026 ilan fiyatları, TL/m²</caption>
+          <thead><tr><th>Mahalle</th><th class="sag">TL / m²</th><th>Göreli</th><th class="sag">Son dönem değişim</th></tr></thead>
+          <tbody id="fiyat-govde"></tbody>
+        </table>
+      </div>
+      <p class="tablo-not">Kaynak: <a href="https://www.emlakjet.com/emlak-piyasasi/satilik-arsa/istanbul-arnavutkoy" target="_blank" rel="noopener">Emlakjet ilan verileri</a>, Ekim 2026. Değişimin hangi döneme ait olduğu kaynakta yazmıyor ve rakamlar enflasyondan arındırılmamış. Tapu bazlı resmî bir fiyat serisi bulunmuyor.</p>
+    </div>
+  </section>
+
+  <section class="bolum" id="surec" aria-labelledby="surec-baslik" style="padding-top: 0">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="surec-baslik">Nasıl çalışıyoruz</h2>
+      </div>
+      <ol class="adimlar">
+        <li class="adim"><h3>Ne aradığınızı konuşuruz</h3><p>Bütçe, ne kadar süre bekleyebileceğiniz, müstakil ya da hisseli tercihiniz.</p></li>
+        <li class="adim"><h3>Parsel dosyasını hazırlarız</h3><p>Tapu, imar, askı tutanağı, şerhler ve ölçülmüş mesafeler; her biri kaynağıyla.</p></li>
+        <li class="adim"><h3>Sahada birlikte bakarız</h3><p>Parselin köşe noktalarını harita üzerinde gösteririz. Her gezi için gösterme belgesi düzenlenir.</p></li>
+        <li class="adim"><h3>Tapuda devir</h3><p>Ödeme tapuda, mevzuattaki güvenli ödeme sistemiyle yapılır. Hizmet bedeli sözleşmede yazılıdır.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bolum ekip" id="ekip" aria-labelledby="ekip-baslik">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="ekip-baslik">Üç ortak, üç ayrı uzmanlık</h2>
+        <p>Her soruda bir yüz: sahayı bilen, kâğıdı okuyan ve rakamı takip eden.</p>
+      </div>
+      <div class="ekip-izgara">
+        <div class="kisi">
+          <div class="foto" style="--renk: #1C4F6E"><img src="https://placehold.co/600x720/png?text=Fotograf" alt="Saha sorumlusu ortağın fotoğrafı için yer tutucu" loading="lazy" width="600" height="720"><span>Ortak adı</span></div>
+          <h3>Saha</h3>
+          <p>Parselleri yerinde gösterir, şantiyeleri ve yolları her hafta gezip not alır.</p>
+        </div>
+        <div class="kisi">
+          <div class="foto" style="--renk: #8C6A12"><img src="https://placehold.co/600x720/png?text=Fotograf" alt="İmar ve hukuk sorumlusu ortağın fotoğrafı için yer tutucu" loading="lazy" width="600" height="720"><span>Ortak adı</span></div>
+          <h3>İmar ve hukuk</h3>
+          <p>Tapu kayıtlarını, imar belgelerini ve askı tutanaklarını okur, riskleri yazar.</p>
+        </div>
+        <div class="kisi">
+          <div class="foto" style="--renk: #3F7A3A"><img src="https://placehold.co/600x720/png?text=Fotograf" alt="Veri ve harita sorumlusu ortağın fotoğrafı için yer tutucu" loading="lazy" width="600" height="720"><span>Ortak adı</span></div>
+          <h3>Veri ve harita</h3>
+          <p>Fiyatları ve plan değişikliklerini takip eder, aylık bölge haritasını hazırlar.</p>
+        </div>
+      </div>
+      <p class="ekip-not">Gerçek fotoğraflar ve mesleki yeterlilik belgeleri eklenecek.</p>
+    </div>
+  </section>
+
+  <section class="bolum" id="rehber" aria-labelledby="rehber-baslik">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="rehber-baslik">Tapudan önce okuyun</h2>
+        <p>Arsa alırken en çok sorulan konular, sade bir dille.</p>
+      </div>
+      <ul class="rehber-liste">
+        <li><a href="#iletisim"><strong>Hisseli tapu</strong><span class="ozet">Ne alıyorsunuz, neyi alamıyorsunuz, pay nasıl devredilir?</span><span class="yakinda">Yakında</span></a></li>
+        <li><a href="#iletisim"><strong>18. madde imar uygulaması</strong><span class="ozet">Eski parseliniz hangi yeni parsele gidiyor, nasıl kontrol edersiniz?</span><span class="yakinda">Yakında</span></a></li>
+        <li><a href="#iletisim"><strong>Kesinti oranı</strong><span class="ozet">Arazinizin ne kadarı yol ve parka ayrılır, üst sınır neden %45?</span><span class="yakinda">Yakında</span></a></li>
+        <li><a href="#iletisim"><strong>TAKS ve KAKS</strong><span class="ozet">Bir arsaya ne kadar bina yapılabileceğini nasıl anlarsınız?</span><span class="yakinda">Yakında</span></a></li>
+        <li><a href="#iletisim"><strong>Ön alım hakkı</strong><span class="ozet">Rezerv alanda satışta kim önce alabilir, süreler ne kadar?</span><span class="yakinda">Yakında</span></a></li>
+        <li><a href="#iletisim"><strong>Yabancı alıcılar</strong><span class="ozet">Arsa ediniminde iki yıllık proje şartı ve diğer kurallar.</span><span class="yakinda">Yakında</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum" id="sss" aria-labelledby="sss-baslik" style="padding-top: 0">
+    <div class="kap">
+      <div class="bolum-giris">
+        <h2 id="sss-baslik">Sık sorulanlar</h2>
+      </div>
+      <div class="sss-liste">
+        <details>
+          <summary>Kanal İstanbul yapılmazsa arsam değer kaybeder mi?</summary>
+          <div class="cevap"><p>Bunu kimse kesin bilemez ve gelecekteki değer artışı garanti edilemez. Bildiğimiz şu: TOKİ ve Emlak Konut projeleri, M11 metrosu ve Yenişehir imar uygulaması kanaldan ayrı ilerliyor. Dosyada bir parselin değerini hangi gelişmelere bağladığımızı açıkça yazıyoruz.</p></div>
+        </details>
+        <details>
+          <summary>Hisseli tapu almak riskli mi?</summary>
+          <div class="cevap"><p>Hisseli tapuda bir parselin belirli bir yerini değil, tamamındaki payınızı alırsınız. Tarım arazilerinde bölünme ve pay devri resmî izne bağlıdır, diğer paydaşların ön alım hakkı olabilir. Dosyada pay oranını ve bu kuralların sizin parselinize etkisini yazıyoruz.</p></div>
+        </details>
+        <details>
+          <summary>"İmarlı arsa" ne demek, nasıl kontrol ederim?</summary>
+          <div class="cevap"><p>İmar durumu belediyeden alınan belgeyle kanıtlanır. Yenişehir'de 18. madde uygulaması 11 Kasım 2026'da askıya çıktı ve henüz kesinleşmedi. Bu yüzden "imarlı" demek yerine belgenin tarihini ve sayısını veriyoruz.</p></div>
+        </details>
+        <details>
+          <summary>Hizmet bedeliniz ne kadar?</summary>
+          <div class="cevap"><p>Mevzuata göre alım satım aracılığında hizmet bedeli, satış bedelinin KDV hariç %4'ünü geçemez. Bedeli ve nasıl paylaşılacağını yazılı sözleşmede belirtiyoruz. Parsel göstermek için ücret alınmaz.</p></div>
+        </details>
+        <details>
+          <summary>Ödemeyi nasıl yapacağım?</summary>
+          <div class="cevap"><p>Ödeme tapuda, mevzuattaki güvenli ödeme sistemi üzerinden yapılır. Bu sistemin zorunlu olacağı tarih Ticaret Bakanlığı tarafından birkaç kez ertelendi; işlem gününde geçerli kuralı size yazılı olarak bildiriyoruz.</p></div>
+        </details>
+        <details>
+          <summary>Yabancı alıcılar arsa alabilir mi?</summary>
+          <div class="cevap"><p>Belirli şartlarla alabilir. Boş arsada iki yıl içinde projeyi onaya sunmak zorunludur, kişi başına ve ilçe başına alan sınırları vardır, bazı bölgelerde ek izin gerekir. Çıplak arsa vatandaşlık programına sayılmaz.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum iletisim" id="iletisim" aria-labelledby="iletisim-baslik" style="padding-top: 0">
+    <div class="kap">
+      <div class="iletisim-bilgi">
+        <h2 id="iletisim-baslik">Parsel dosyası isteyin</h2>
+        <p class="soluk metin">Ne aradığınızı yazın; size uygun parselleri dosyalarıyla birlikte gönderelim. Satın alma kararı vermeden önce dosyayı istediğiniz bir avukata da gösterebilirsiniz.</p>
+        <dl>
+          <div><dt>WhatsApp ve telefon</dt><dd>+90 5XX XXX XX XX</dd></div>
+          <div><dt>Ofis</dt><dd>Arnavutköy, İstanbul</dd></div>
+          <div><dt>Çalışma saatleri</dt><dd>Pazartesi–Cumartesi, 09:00–19:00</dd></div>
+        </dl>
+        <div><a class="dugme dugme-koyu" href="https://wa.me/905000000000?text=Merhaba%2C%20Yeni%C5%9Fehir%27de%20arsa%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" data-wa>WhatsApp'tan yazın</a></div>
+      </div>
+
+      <form class="form" id="talep-formu" novalidate>
+        <div class="iki-alan">
+          <div class="alan">
+            <label for="ad">Ad soyad</label>
+            <input id="ad" name="ad" autocomplete="name" required aria-describedby="ad-hata">
+            <p class="hata" id="ad-hata" hidden>Adınızı yazın.</p>
+          </div>
+          <div class="alan">
+            <label for="telefon">Telefon</label>
+            <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" required aria-describedby="telefon-hata">
+            <p class="hata" id="telefon-hata" hidden>Size ulaşabileceğimiz bir telefon numarası yazın.</p>
+          </div>
+        </div>
+        <div class="iki-alan">
+          <div class="alan">
+            <label for="mahalle">İlgilendiğiniz mahalle</label>
+            <select id="mahalle" name="mahalle">
+              <option>Fark etmez</option>
+              <option>Sazlıbosna</option>
+              <option>Dursunköy</option>
+              <option>Hacımaşlı</option>
+              <option>Boyalık</option>
+              <option>Baklalı</option>
+              <option>Yeniköy</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+          <div class="alan">
+            <label for="butce">Bütçe</label>
+            <select id="butce" name="butce">
+              <option>Henüz belli değil</option>
+              <option>2 milyon TL'ye kadar</option>
+              <option>2–5 milyon TL</option>
+              <option>5–10 milyon TL</option>
+              <option>10 milyon TL üstü</option>
+            </select>
+          </div>
+        </div>
+        <div class="alan">
+          <label for="not">Notunuz</label>
+          <textarea id="not" name="not" placeholder="Örneğin: müstakil tapu arıyorum, 3–5 yıl bekleyebilirim."></textarea>
+        </div>
+        <label class="onay" for="kvkk">
+          <input id="kvkk" name="kvkk" type="checkbox" required aria-describedby="kvkk-hata">
+          <span>Bilgilerimin bu talep için işlenmesini kabul ediyorum. <a href="#kvkk-metni">Aydınlatma metni</a></span>
+        </label>
+        <p class="hata" id="kvkk-hata" hidden>Devam etmek için aydınlatma metnini onaylayın.</p>
+        <div><button class="dugme dugme-ana" type="submit">Dosya talebini gönder</button></div>
+        <p class="form-sonuc" id="form-sonuc" hidden role="status">Talebiniz alındı. Bu bir ön izleme: form henüz bir adrese bağlı değil, yayında size WhatsApp'tan dönülecek.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="kap">
+    <div>
+      <a class="marka" href="#" aria-label="Kuzey Aks ana sayfa">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1C4F6E"/><rect x="7" y="7" width="15" height="11" rx="2" fill="#F4C542"/><rect x="24" y="7" width="9" height="11" rx="2" fill="#E3AE1E"/><rect x="7" y="20" width="9" height="13" rx="2" fill="#E3AE1E"/><rect x="18" y="20" width="15" height="13" rx="2" fill="#F4C542"/><path d="M6 34 34 6" stroke="#1C4F6E" stroke-width="6.5" stroke-linecap="round"/><path d="M8 32 31 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="9" r="3.6" fill="#fff" stroke="#1C4F6E" stroke-width="2"/></svg>
+        <span><span class="marka-ad">Kuzey Aks</span><span class="marka-alt">Yenişehir arsa danışmanlığı</span></span>
+      </a>
+      <p style="margin-top: 14px; max-width: 34ch;">Arnavutköy Yenişehir'de arsa: önce dosya, sonra karar.</p>
+    </div>
+    <div>
+      <h2>Doğrulama bilgileri</h2>
+      <dl>
+        <div><dt>Ticaret unvanı</dt><dd>Eklenecek</dd></div>
+        <div><dt>Yetki belgesi no</dt><dd>Eklenecek</dd></div>
+        <div><dt>MERSİS no</dt><dd>Eklenecek</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Sayfalar</h2>
+      <dl>
+        <div><dd><a href="#bolge">Bölge</a></dd></div>
+        <div><dd><a href="#dosya">Parsel dosyası</a></dd></div>
+        <div><dd><a href="#kvkk-metni" id="kvkk-metni">Aydınlatma metni (eklenecek)</a></dd></div>
+        <div><dd><a href="#iletisim">İletişim</a></dd></div>
+      </dl>
+    </div>
+    <div class="yasal">
+      <p>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Gelecekteki değer artışı garanti edilemez. Fiyatlar ilanlarda istenen fiyatlardır.</p>
+      <p>© 2026 Kuzey Aks</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-sabit" href="https://wa.me/905000000000?text=Merhaba%2C%20Yeni%C5%9Fehir%27de%20arsa%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın" data-wa>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+  (function () {
+    var hareketAz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Şematik pafta: bloklar ızgaradan, parseller bloğun içinde ikiye bölünerek üretilir. Tohum sabit, çizim her seferinde aynı. */
+    var svg = document.getElementById('pafta');
+    var NS = 'http://www.w3.org/2000/svg';
+    var tohum = 412;
+    var rnd = function () { tohum = (tohum * 16807) % 2147483647; return tohum / 2147483647; };
+    var xs = [16, 132, 246, 322, 446, 584];
+    var ys = [16, 118, 224, 318, 416, 504];
+    var YOL = 12;
+    var renkler = {
+      konut: ['#F4C542', '#F6CF63', '#F8D97A', '#F1BC2F'],
+      ticaret: ['#E0644F', '#E77E6A'],
+      yesil: ['#A6D39B', '#93C98A'],
+      donati: ['#9DBBE3', '#B2CAEB']
+    };
+    var islev = function (k, s) {
+      if (k === 2) return 'yesil';
+      if (s === 2 && k < 2) return 'ticaret';
+      if ((k === 3 && s === 0) || (k === 4 && s === 3) || (k === 0 && s === 4)) return 'donati';
+      return 'konut';
+    };
+    var parseller = [];
+    var bol = function (x, y, w, h, d, t) {
+      var dur = t === 'yesil' || (t === 'donati' && d >= 1) || d >= 3 || w * h < 2400;
+      if (dur) { parseller.push({ x: x, y: y, w: w, h: h, t: t }); return; }
+      var oran = 0.36 + rnd() * 0.28;
+      if (w >= h) { var a = w * oran; bol(x, y, a, h, d + 1, t); bol(x + a, y, w - a, h, d + 1, t); }
+      else { var b = h * oran; bol(x, y, w, b, d + 1, t); bol(x, y + b, w, h - b, d + 1, t); }
+    };
+    for (var k = 0; k < 5; k++) {
+      for (var s = 0; s < 5; s++) {
+        bol(xs[k] + YOL / 2, ys[s] + YOL / 2, xs[k + 1] - xs[k] - YOL, ys[s + 1] - ys[s] - YOL, 0, islev(k, s));
+      }
+    }
+    var el = function (ad, ozellik, ana) {
+      var e = document.createElementNS(NS, ad);
+      for (var o in ozellik) e.setAttribute(o, ozellik[o]);
+      (ana || svg).appendChild(e);
+      return e;
+    };
+    /* İşaretli parsel: Ada 412 bloğunda (k=3, s=1) hedef noktaya en yakın konut parseli */
+    var hedef = { x: 392, y: 172 };
+    var secili = null, enYakin = Infinity;
+    parseller.forEach(function (p) {
+      if (p.t !== 'konut' || p.x < xs[3] || p.x > xs[4] || p.y < ys[1] || p.y > ys[2]) return;
+      var dx = p.x + p.w / 2 - hedef.x, dy = p.y + p.h / 2 - hedef.y, m = dx * dx + dy * dy;
+      if (m < enYakin) { enYakin = m; secili = p; }
+    });
+    var merkez = secili ? { x: secili.x + secili.w / 2, y: secili.y + secili.h / 2 } : hedef;
+    var grup = el('g', {});
+    parseller.forEach(function (p, i) {
+      var r = el('rect', { x: p.x.toFixed(1), y: p.y.toFixed(1), width: p.w.toFixed(1), height: p.h.toFixed(1), rx: 1.5,
+        fill: renkler[p.t][i % renkler[p.t].length], stroke: '#FFFFFF', 'stroke-width': 1.6, class: 'parsel' }, grup);
+      var dx = p.x + p.w / 2 - merkez.x, dy = p.y + p.h / 2 - merkez.y;
+      r.style.setProperty('--gec', Math.round(Math.sqrt(dx * dx + dy * dy) * 1.5) + 'ms');
+    });
+    /* Dere ve yeşil koridor */
+    el('path', { d: 'M284 10 C 300 110, 262 190, 286 280 S 306 420, 282 512', fill: 'none', stroke: '#7FB9DF', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.9 });
+    /* Ana aks: kuzeydoğuya uzanan yol */
+    el('path', { d: 'M -10 530 L 610 6', stroke: '#FFFFFF', 'stroke-width': 18, 'stroke-linecap': 'round' });
+    el('path', { d: 'M -10 530 L 610 6', stroke: '#C5D0CA', 'stroke-width': 1.5, 'stroke-dasharray': '9 7' });
+    /* Ada etiketleri */
+    var etiket = function (x, y, metin) {
+      el('text', { x: x, y: y, 'font-size': 11, 'font-family': 'Public Sans, sans-serif', 'font-weight': 600, fill: '#1B2A33', 'fill-opacity': 0.72,
+        stroke: '#FFFFFF', 'stroke-width': 3, 'paint-order': 'stroke' }).textContent = metin;
+    };
+    etiket(xs[3] + 14, ys[1] + 24, 'Ada 412');
+    etiket(xs[0] + 14, ys[0] + 24, 'Ada 409');
+    etiket(xs[4] + 14, ys[3] + 24, 'Ada 418');
+    etiket(xs[1] + 14, ys[4] + 24, 'Ada 421');
+    /* Seçili parsel */
+    if (secili) {
+      el('rect', { x: secili.x, y: secili.y, width: secili.w, height: secili.h, rx: 2, fill: 'none', stroke: '#1C4F6E', 'stroke-width': 3.5 });
+      el('circle', { cx: merkez.x, cy: merkez.y, r: 7, fill: '#1C4F6E', class: 'nabiz' });
+      el('circle', { cx: merkez.x, cy: merkez.y, r: 7, fill: '#1C4F6E', stroke: '#FFFFFF', 'stroke-width': 2.5 });
+      el('text', { x: merkez.x, y: merkez.y - 14, 'text-anchor': 'middle', 'font-size': 12, 'font-family': 'Public Sans, sans-serif', 'font-weight': 700, fill: '#1C4F6E',
+        stroke: '#FFFFFF', 'stroke-width': 3.5, 'paint-order': 'stroke' }).textContent = 'Parsel 17';
+    }
+    /* Kuzey oku */
+    var ok = el('g', { transform: 'translate(556 54)' });
+    el('circle', { r: 20, fill: '#FFFFFF', opacity: 0.92 }, ok);
+    el('path', { d: 'M0 -13 L7 7 L0 3 L-7 7 Z', fill: '#1C4F6E' }, ok);
+    el('text', { y: 18, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, 'font-family': 'Public Sans, sans-serif', fill: '#1C4F6E' }, ok).textContent = 'K';
+    if (!hareketAz) document.querySelector('.kahraman').classList.add('anim');
+
+    /* Fiyat tablosu: Emlakjet, Ekim 2026 */
+    var fiyatlar = [
+      ['Yassıören', 4867, '+%31,3'], ['Dursunköy', 5842, '+%38,6'], ['Tayakadın', 5945, '−%0,7'], ['Boyalık', 6754, '+%42,3'],
+      ['Baklalı', 6795, '+%61,4'], ['Çilingir', 6977, '+%25,2'], ['Hacımaşlı', 8092, '+%29,7'], ['Sazlıbosna', 9720, '+%61,3'],
+      ['Yeniköy', 9834, '+%27,6'], ['Haraççı', 16223, '+%12,1']
+    ];
+    var ust = 16955;
+    var bicim = new Intl.NumberFormat('tr-TR');
+    var govde = document.getElementById('fiyat-govde');
+    var satir = function (ad, deger, degisim, ortalama) {
+      var tr = document.createElement('tr');
+      if (ortalama) tr.className = 'ortalama';
+      var td1 = document.createElement('td'); td1.textContent = ad;
+      var td2 = document.createElement('td'); td2.className = 'sag'; td2.textContent = bicim.format(deger);
+      var td3 = document.createElement('td');
+      var cubuk = document.createElement('span'); cubuk.className = 'cubuk'; cubuk.style.width = Math.round((deger / ust) * 140) + 'px';
+      if (ortalama) cubuk.style.background = '#1C4F6E';
+      td3.appendChild(cubuk);
+      var td4 = document.createElement('td'); td4.className = 'sag'; td4.textContent = degisim;
+      [td1, td2, td3, td4].forEach(function (t) { tr.appendChild(t); });
+      govde.appendChild(tr);
+    };
+    fiyatlar.forEach(function (f) { satir(f[0], f[1], f[2], false); });
+    satir('Arnavutköy ortalaması', ust, '+%10,1', true);
+
+    /* Talep formu: ön izlemede yalnız doğrulama yapar */
+    var form = document.getElementById('talep-formu');
+    var goster = function (id, hata) {
+      var alan = document.getElementById(id);
+      var mesaj = document.getElementById(id + '-hata');
+      alan.setAttribute('aria-invalid', hata ? 'true' : 'false');
+      mesaj.hidden = !hata;
+      return !hata;
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tel = document.getElementById('telefon').value.replace(/\D/g, '');
+      var sonuc = [
+        goster('ad', document.getElementById('ad').value.trim().length < 2),
+        goster('telefon', tel.length < 10),
+        goster('kvkk', !document.getElementById('kvkk').checked)
+      ];
+      var ilkHata = form.querySelector('[aria-invalid="true"]');
+      if (ilkHata) { ilkHata.focus(); return; }
+      if (sonuc.every(Boolean)) document.getElementById('form-sonuc').hidden = false;
+    });
+  })();
+</script>
+</body>
+</html>
